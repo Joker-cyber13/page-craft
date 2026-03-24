@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageCraft Premium</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Loading Spinner -->
+  <div id="loader" class="loader-overlay hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Alerts -->
+  <div id="alertBox" class="alert hidden"></div>
+
+  <!-- Auth View (Login / Signup) -->
+  <div id="authView" class="view active">
+    <div class="auth-container">
+      <div class="glass-panel">
+        <h1 class="gradient-text">PageCraft</h1>
+        <p class="subtitle">Premium Notes & Books Designer</p>
+        
+        <div class="tabs">
+          <button id="loginTabBtn" class="tab-btn active" onclick="switchTab('login')">Login</button>
+          <button id="signupTabBtn" class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="Enter your password">
+          </div>
+          <button type="submit" class="btn primary-btn" id="submitAuthBtn">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard / Reader View -->
+  <div id="dashboardView" class="view hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 class="gradient-text">PageCraft</h2>
+      </div>
+      <nav class="chapter-nav">
+        <ul>
+          <li class="active" onclick="switchChapter('chapter1')">Chapter 1: The Beginning (Free)</li>
+          <li onclick="switchChapter('chapter2')">Chapter 2: Core Concepts (Free)</li>
+          <li onclick="switchChapter('chapter3')">Chapter 3: Advanced UI <span class="premium-badge">PRO</span></li>
+          <li onclick="switchChapter('chapter4')">Chapter 4: Backend Security <span class="premium-badge">PRO</span></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="btn icon-btn" onclick="toggleTheme()">🌙</button>
+        <button class="btn logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-nav">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="user-info">
+          <span id="userEmailDisplay">user@example.com</span>
+          <span id="premiumStatusBadge" class="status-badge free">Free</span>
+          <button id="upgradeBtn" class="btn upgrade-btn hidden" onclick="initiatePayment()">Upgrade to Premium</button>
+        </div>
+      </header>
+
+      <div class="reader-container">
+        <!-- Chapter 1 -->
+        <div id="chapter1" class="chapter active">
+          <h1>Chapter 1: The Beginning</h1>
+          <p>Welcome to PageCraft. Here you will learn the basics of designing modern premium platforms. This content is absolutely free to read. Enjoy the seamless navigation and smooth gradients.</p>
+          <p>This paragraph contains basic foundational knowledge that sets the stage for the advanced concepts hidden behind the premium lock in later chapters.</p>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div id="chapter2" class="chapter hidden">
+          <h1>Chapter 2: Core Concepts</h1>
+          <p>Diving deeper into the core concepts, we explore how glassmorphism and modern layouts influence user retention. Free content helps users understand the value before deciding to purchase.</p>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div id="chapter3" class="chapter hidden premium-content-wrapper">
+          <div class="premium-watermark">PREMIUM</div>
+          <h1>Chapter 3: Advanced UI Design</h1>
+          <div class="content-blur">
+            <p>Advanced UI requires careful consideration of color theory, spacing, and micro-animations. It goes beyond using simple solid colors and instead uses dynamic HSLA values to create depth.</p>
+            <p>This entire section of content goes into extreme detail about layout configurations, but you can only read it if you are a premium member.</p>
+          </div>
+          <div class="premium-overlay hidden" id="overlay_chapter3">
+            <div class="lock-icon">🔒</div>
+            <h3>Premium Content</h3>
+            <p>Unlock to read the full chapter</p>
+            <button class="btn unlock-btn" onclick="initiatePayment()">Buy Premium for ₹499</button>
+          </div>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div id="chapter4" class="chapter hidden premium-content-wrapper">
+          <div class="premium-watermark">PREMIUM</div>
+          <h1>Chapter 4: Backend Security</h1>
+          <div class="content-blur">
+            <p>Security is paramount. Using JsonWebTokens, bcrypt tracking, and secure environment variables ensures your application won't be easily compromised. Handling verified signatures from payment gateways guarantees your revenue is safe.</p>
+            <p>Detailed implementation guides and code snippets are available in this premium-only chapter.</p>
+          </div>
+          <div class="premium-overlay hidden" id="overlay_chapter4">
+            <div class="lock-icon">🔒</div>
+            <h3>Premium Content</h3>
+            <p>Unlock to read the full chapter</p>
+            <button class="btn unlock-btn" onclick="initiatePayment()">Buy Premium for ₹499</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
